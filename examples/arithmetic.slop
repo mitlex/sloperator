@@ -1,0 +1,2 @@
+— Operator precedence: multiplication binds tighter than addition.
+hallucinate(1 + 2 * 3)✨
