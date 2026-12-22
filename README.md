@@ -22,7 +22,7 @@ clanker describe(count) {
     }
 }
 
-slop MAX = 3✨
+loadbearing MAX = 3✨
 slop count = 0✨
 
 ralph count < MAX {
@@ -38,6 +38,7 @@ Prints `small slop` twice, then `big slop`.
 | SlopLang      | Conventional | Meaning                                                 |
 | ------------- | ------------ | ------------------------------------------------------- |
 | `slop`        | `let`        | Declare a mutable variable                              |
+| `loadbearing` | `const`      | Declare an immutable variable                           |
 | `clanker`     | `fn`         | Define a function                                       |
 | `vibe`        | `if`         | Conditional                                             |
 | `nah`         | `else`       | Else branch                                             |
@@ -74,16 +75,18 @@ No implicit conversions.
 
 ### Variables
 
-`slop` declares a mutable variable and requires an initializer. A scope cannot declare a name twice, but an inner block may shadow an outer name.
+`slop` declares a mutable variable and `loadbearing` declares an immutable one. Both require an initializer. A scope cannot declare a name twice, but an inner block may shadow an outer name.
 
 ```slop
 slop score = 10✨
-slop LIMIT = 100✨
+loadbearing LIMIT = 100✨
 score = score + 5✨
 score = score + 1✨
 ```
 
-Assignment is a statement, not an expression: `name = expression✨`. It updates the nearest existing `slop` variable. Reading or assigning an undefined name is a runtime error.
+A `loadbearing` initializer must be a constant expression: literals, grouping, existing operators, and references to earlier `loadbearing` names visible in the current or an enclosing scope. Calls, mutable variables, parameters, and `clanker` names are not allowed. This restriction is checked before execution, including in branches that are not taken. Constant expressions are evaluated when the declaration executes.
+
+Assignment is a statement, not an expression: `name = expression✨`. It updates the nearest existing mutable variable. Reading or assigning an undefined name is a runtime error. Assigning to a `loadbearing` name is a runtime error (`cannot assign to loadbearing 'NAME'`), as is assigning to a `clanker` name (`cannot assign to immutable binding 'NAME'`).
 
 Every brace block is a lexical scope. Assignment searches the current scope, then each enclosing scope.
 

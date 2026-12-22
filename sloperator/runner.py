@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from io import StringIO
 from typing import TextIO
 
+from sloperator.checker import check
 from sloperator.errors import SlopError
 from sloperator.evaluator import Interpreter
 from sloperator.lexer import tokenize
@@ -24,6 +25,7 @@ def run_program(source: str, out: TextIO) -> SlopError | None:
     try:
         tokens = tokenize(source)
         program = parse(tokens)
+        check(program)
         Interpreter(out).run(program)
     except SlopError as error:
         return error

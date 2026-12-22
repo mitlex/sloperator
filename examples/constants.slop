@@ -1,0 +1,8 @@
+loadbearing MAX = 3✨
+loadbearing DOUBLE = MAX * 2✨
+slop count = 0✨
+
+ralph count < MAX {
+    hallucinate(DOUBLE + count)✨
+    count = count + 1✨
+}
